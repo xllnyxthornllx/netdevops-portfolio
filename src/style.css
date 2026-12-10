@@ -109,18 +109,9 @@ body {
   background: var(--accent-color);
 }
 
-/* Premium Noise Overlay */
+/* Premium Noise Overlay (disabled for 60fps scroll performance) */
 .noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 9997;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  display: none;
 }
 
 /* Custom Cursor */
@@ -186,9 +177,7 @@ body {
 .blob {
   position: absolute;
   border-radius: 50%;
-  animation: liquid-motion 25s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
 .blob-1 {
@@ -307,9 +296,7 @@ header {
 .char-anim {
   display: inline-block;
   opacity: 0;
-  transform: translate3d(0, 30px, 0);
-  filter: blur(8px);
-  will-change: transform, opacity, filter;
+  transform: translate3d(0, 18px, 0);
 }
 
 h1 {
@@ -800,28 +787,23 @@ section {
 }
 
 .card-wrapper {
-  transform-style: preserve-3d;
-  will-change: transform;
+  position: relative;
 }
 
 .card {
-  background: linear-gradient(145deg, rgba(25, 30, 42, 0.45) 0%, rgba(12, 15, 22, 0.45) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(145deg, rgba(22, 27, 40, 0.92) 0%, rgba(12, 15, 22, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 20px rgba(0, 0, 0, 0.25);
   border-radius: var(--border-radius);
   padding: 2.2rem;
   height: 100%;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(14px);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card > * {
-  transform: translate3d(0, 0, 25px);
-  will-change: transform;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
 .card > .tech-stack,
@@ -1093,10 +1075,9 @@ section {
 .certifications-box {
   margin-top: var(--spacing-lg);
   padding: 2rem;
-  background: linear-gradient(145deg, rgba(20, 25, 36, 0.45) 0%, rgba(10, 13, 20, 0.45) 100%);
+  background: linear-gradient(145deg, rgba(20, 25, 36, 0.9) 0%, rgba(10, 13, 20, 0.92) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--border-radius);
-  backdrop-filter: blur(14px);
 }
 
 .cert-heading {

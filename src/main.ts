@@ -597,17 +597,19 @@ function initApp() {
 }
 
 function runPreloader() {
-  const tl = gsap.timeline({
+  initCore();
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+  gsap.to('.loader-progress', { width: '100%', duration: 0.2, ease: 'power2.out' });
+  gsap.to(preloader, {
+    yPercent: -100,
+    duration: 0.3,
+    delay: 0.15,
+    ease: 'power3.inOut',
     onComplete: () => {
-      const preloader = document.getElementById('preloader');
-      if (preloader) preloader.style.display = 'none';
-      initCore();
+      preloader.style.display = 'none';
     }
   });
-
-  tl.to('.loader-progress', { width: '100%', duration: 1.0, ease: 'power2.inOut' })
-    .to('.loader-text', { opacity: 0, duration: 0.2 }, "-=0.2")
-    .to('#preloader', { yPercent: -100, duration: 0.6, ease: 'power4.inOut' });
 }
 
 function initCore() {
@@ -1019,46 +1021,32 @@ function initAnimations() {
   gsap.to('.char-anim', {
     y: 0,
     opacity: 1,
-    filter: 'blur(0px)',
-    duration: 0.8,
-    stagger: 0.015,
+    duration: 0.5,
+    stagger: 0.01,
     ease: 'power3.out',
   });
 
   gsap.fromTo('.gsap-hero-element', 
-    { y: 25, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.9, stagger: 0.07, ease: 'power3.out', delay: 0.2 }
+    { y: 18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'power3.out', delay: 0.08 }
   );
 
   const revealElements = document.querySelectorAll('.gsap-reveal');
   revealElements.forEach((el) => {
-    gsap.set(el, { autoAlpha: 0, y: 45, scale: 0.99 });
+    gsap.set(el, { autoAlpha: 0, y: 24 });
 
     ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
+      once: true,
       onEnter: () => {
         gsap.to(el, {
           autoAlpha: 1,
           y: 0,
-          scale: 1,
-          duration: 0.75,
-          ease: 'power3.out',
+          duration: 0.45,
+          ease: 'power2.out',
           overwrite: 'auto'
         });
-      }
-    });
-  });
-
-  gsap.utils.toArray('.card-wrapper').forEach((card: any) => {
-    gsap.to(card, {
-      yPercent: -2.5,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true
       }
     });
   });
@@ -1076,12 +1064,17 @@ function initCustomCursor() {
   let mouseY = window.innerHeight / 2;
   let followerX = mouseX;
   let followerY = mouseY;
+  const setCursorX = gsap.quickSetter(cursor, 'x', 'px');
+  const setCursorY = gsap.quickSetter(cursor, 'y', 'px');
+  const setFollowerX = gsap.quickSetter(follower, 'x', 'px');
+  const setFollowerY = gsap.quickSetter(follower, 'y', 'px');
 
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    gsap.to(cursor, { x: mouseX, y: mouseY, duration: 0.05, ease: "none" });
-  });
+    setCursorX(mouseX);
+    setCursorY(mouseY);
+  }, { passive: true });
 
   document.addEventListener('mouseleave', () => {
     cursor.style.opacity = '0';
@@ -1094,9 +1087,13 @@ function initCustomCursor() {
   });
 
   gsap.ticker.add(() => {
-    followerX += (mouseX - followerX) * 0.2;
-    followerY += (mouseY - followerY) * 0.2;
-    gsap.set(follower, { x: followerX, y: followerY });
+    const dx = mouseX - followerX;
+    const dy = mouseY - followerY;
+    if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) return;
+    followerX += dx * 0.22;
+    followerY += dy * 0.22;
+    setFollowerX(followerX);
+    setFollowerY(followerY);
   });
 
   const interactives = document.querySelectorAll('.interactive-card, a, button, .interactive-element');
@@ -1107,34 +1104,7 @@ function initCustomCursor() {
 }
 
 function initTiltEffect() {
-  if (window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches) return;
-
-  const cards = document.querySelectorAll('.interactive-card');
-  cards.forEach((card) => {
-    card.addEventListener('mousemove', (e: Event) => {
-      const mouseEvent = e as MouseEvent;
-      const rect = (card as HTMLElement).getBoundingClientRect();
-      const x = mouseEvent.clientX - rect.left;
-      const y = mouseEvent.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = ((y - centerY) / centerY) * -5; 
-      const rotateY = ((x - centerX) / centerX) * 5;
-      
-      gsap.to(card, {
-        rotateX: rotateX,
-        rotateY: rotateY,
-        transformPerspective: 1200,
-        ease: 'power3.out',
-        duration: 0.5
-      });
-    });
-
-    card.addEventListener('mouseleave', () => {
-      gsap.to(card, { rotateX: 0, rotateY: 0, ease: 'elastic.out(1, 0.4)', duration: 1.2 });
-    });
-  });
+  // Lightweight CSS hover transitions used instead of per-mousemove 3D tilt
 }
 
 function initMagneticButtons() {
