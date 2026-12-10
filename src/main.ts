@@ -59,10 +59,10 @@ function generateNavbarHTML(): string {
       </div>
 
       <div class="nav-actions">
-        <a href="/CV_Uriel_Torres_Salazar.pdf" download="CV_Uriel_Torres_Salazar.pdf" class="nav-cv-btn interactive-element" title="Descargar CV en PDF">
+        <button type="button" class="nav-cv-btn interactive-element" data-cv-preview title="Ver y descargar CV en PDF">
           ${getIconSVG('Descargar CV')}
           <span>CV</span>
-        </a>
+        </button>
       </div>
     </nav>
   `;
@@ -112,9 +112,9 @@ function generateHeroHTML(): string {
         <div class="education">
           <span>🎓</span> ${profileInfo.education}
         </div>
-        <a href="/CV_Uriel_Torres_Salazar.pdf" download="CV_Uriel_Torres_Salazar.pdf" class="hero-btn hero-btn-accent interactive-element" title="Descargar Currículum Vitae en PDF">
-          ${getIconSVG('Descargar CV')} <span>Descargar CV (PDF)</span>
-        </a>
+        <button type="button" class="hero-btn hero-btn-accent interactive-element" data-cv-preview title="Ver y descargar Currículum Vitae en PDF">
+          ${getIconSVG('Descargar CV')} <span>Ver / Descargar CV (PDF)</span>
+        </button>
         <a href="https://github.com/xllnyxthornllx" target="_blank" rel="noopener noreferrer" class="hero-btn interactive-element">
           ${getIconSVG('GitHub')} GitHub
         </a>
@@ -497,6 +497,80 @@ function generateModalHTML(): string {
   `;
 }
 
+function generateCVDialogHTML(): string {
+  return `
+    <dialog id="cv-preview-dialog" class="cv-dialog" closedby="any" aria-labelledby="cv-dialog-title">
+      <div class="cv-dialog-shell" data-lenis-prevent>
+        <div class="cv-dialog-header">
+          <div class="cv-dialog-titles">
+            <span class="cv-dialog-badge">PDF VERIFICADO</span>
+            <h2 id="cv-dialog-title" class="cv-dialog-title">Currículum Vitae — Uriel Aron Torres Salazar</h2>
+          </div>
+          <div class="cv-dialog-actions">
+            <a href="/CV_Uriel_Torres_Salazar.pdf" download="CV_Uriel_Torres_Salazar.pdf" class="cv-action-btn cv-action-primary interactive-element" data-cv-download>
+              ${getIconSVG('Descargar CV')}
+              <span>Descargar PDF</span>
+            </a>
+            <a href="/CV_Uriel_Torres_Salazar.pdf" target="_blank" rel="noopener noreferrer" class="cv-action-btn interactive-element">
+              <span>Abrir pestaña ↗</span>
+            </a>
+            <button type="button" id="cv-dialog-close" class="modal-close-btn interactive-element" aria-label="Cerrar vista previa del CV">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="cv-dialog-body">
+          <object data="/CV_Uriel_Torres_Salazar.pdf#view=FitH" type="application/pdf" class="cv-pdf-frame" aria-label="Vista previa del Currículum Vitae">
+            <div class="cv-pdf-fallback">
+              <p>Tu navegador no permite previsualizar PDFs incrustados directamente.</p>
+              <a href="/CV_Uriel_Torres_Salazar.pdf" download="CV_Uriel_Torres_Salazar.pdf" class="cv-action-btn cv-action-primary" data-cv-download>
+                ${getIconSVG('Descargar CV')}
+                <span>Descargar CV_Uriel_Torres_Salazar.pdf</span>
+              </a>
+            </div>
+          </object>
+        </div>
+      </div>
+    </dialog>
+  `;
+}
+
+function initCVDialog() {
+  const dialog = document.getElementById('cv-preview-dialog') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('cv-dialog-close');
+  const triggers = document.querySelectorAll('[data-cv-preview]');
+
+  if (!dialog || !closeBtn) return;
+
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', () => dialog.close());
+
+  // Fallback for browsers without native closedby="any" support
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+    });
+  }
+}
+
 function initApp() {
   const appElement = document.getElementById('app');
   if (!appElement) return;
@@ -512,6 +586,7 @@ function initApp() {
       ${generateFooterHTML()}
     </div>
     ${generateModalHTML()}
+    ${generateCVDialogHTML()}
     <button id="scroll-top-btn" class="scroll-top-btn interactive-element" aria-label="Volver arriba" title="Volver arriba">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </button>
@@ -544,6 +619,7 @@ function initCore() {
   initContactLogic();
   initCategoryFilters();
   initTopologyModal();
+  initCVDialog();
   initNavScroll();
   initScrollTop();
 }

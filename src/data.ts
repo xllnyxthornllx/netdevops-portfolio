@@ -52,7 +52,7 @@ export const profileInfo = {
   tagline: "Administrador de Redes, Infraestructura Cloud & Ciberseguridad",
   headline: "Especialidad en Cisco Enterprise, Firewalls Fortinet, Servidores Linux, Cloudflare Zero Trust & IoT FreeRTOS.",
   about: "Estudiante de últimos ciclos (VI Ciclo) de Administración de Redes y Comunicaciones en Tecsup (Mención en Virtualización y Seguridad Informática). Experiencia práctica comprobada en conmutación y enrutamiento con equipos Cisco Catalyst, políticas de ciberseguridad en firewalls Fortinet FortiGate, administración avanzada de servidores Linux Ubuntu y aseguramiento de aplicaciones perimetrales mediante Cloudflare Zero Trust. Diseñador de arquitecturas distribuidas de alta eficiencia que integran microcontroladores ESP32 con firmware FreeRTOS dual-core, telemetría MQTT y microservicios automatizados en Python y Docker.",
-  education: "Tecsup (Campus Arequipa) · VI Ciclo (Mención en Virtualización y Seguridad Informática)",
+  education: "Tecsup (Campus Arequipa) · VI Ciclo (2023 – Presente · Egreso previsto: 2026 · Mención en Virtualización y Seguridad Informática)",
   location: "Arequipa, Perú",
   phone: "+51 930 171 820",
   email: "torressalazarurielaron@gmail.com",
@@ -62,14 +62,40 @@ export const profileInfo = {
 
 export const certificationsData: Certification[] = [
   {
-    title: "Python: Programación & Automatización de Redes",
-    issuer: "Certificación Especializada",
-    year: "2025"
+    title: "CCNA: Redes Empresariales, Seguridad y Automatización",
+    issuer: "Cisco Networking Academy · Tecsup No 2",
+    code: "Badge & Certificado · 70 hrs",
+    year: "Nov 2026"
   },
   {
-    title: "Cisco CCNA: Enterprise Routing & Switching",
-    issuer: "En preparación activa (Próxima certificación)",
-    year: "2026"
+    title: "CCNA: Introducción a las Redes",
+    issuer: "Cisco Networking Academy · Tecsup No 2",
+    code: "Certificado · 70 hrs",
+    year: "Mar 2026"
+  },
+  {
+    title: "Conceptos Básicos de Hardware de Computadora",
+    issuer: "Cisco Networking Academy · Tecsup No 2",
+    code: "Badge & Certificado · 6 hrs",
+    year: "Nov 2025"
+  },
+  {
+    title: "Introducción a la IA Moderna",
+    issuer: "Cisco Networking Academy",
+    code: "Badge & Certificado",
+    year: "Nov 2025"
+  },
+  {
+    title: "PCAP: Programming Essentials in Python",
+    issuer: "Cisco Networking Academy · Python Institute",
+    code: "Certificado",
+    year: "Ene 2024"
+  },
+  {
+    title: "Get Connected",
+    issuer: "Cisco Networking Academy",
+    code: "Certificado",
+    year: "Dic 2023"
   },
   {
     title: "Liderazgo y Gestión de Carrera",
